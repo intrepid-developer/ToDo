@@ -19,15 +19,15 @@ var database = db.AddDatabase("todo-db")
                         """);
 
 // Adds our API
-var apiService = builder.AddProject<Projects.ToDo_Api>("api")
+var apiService = builder.AddDotnetProject("api", "../ToDo.Api/ToDo.Api.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(database).WaitFor(database)
-    .WithHttpsHealthCheck("/health");
+    .WithHttpHealthCheck("/health");
 
 // Adds our Web Frontend
-builder.AddProject<Projects.ToDo_Web>("web")
+builder.AddDotnetProject("web", "../ToDo.Web/ToDo.Web.csproj")
     .WithExternalHttpEndpoints()
-    .WithHttpsHealthCheck("/health")
+    .WithHttpHealthCheck("/health")
     .WithReference(apiService).WaitFor(apiService);
 
 builder.Build().Run();
